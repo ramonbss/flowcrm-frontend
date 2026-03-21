@@ -1,5 +1,6 @@
 import { BrowserRouter as Router, Routes, Route, Link } from 'react-router-dom';
 import ContactsPage from './pages/ContactsPage';
+import OrdersPage from './pages/OrdersPage';
 
 function App() {
   return (
@@ -16,7 +17,7 @@ function App() {
         <main style={{ padding: '0 1rem' }}>
           <Routes>
             <Route path="/" element={<ContactsPage />} />
-            <Route path="/orders" element={<div>Orders Page coming soon!</div>} />
+            <Route path="/orders" element={<OrdersPage />} />
           </Routes>
         </main>
       </div>

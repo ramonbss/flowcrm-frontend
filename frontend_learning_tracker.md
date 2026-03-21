@@ -2,6 +2,16 @@
 
 This document tracks all the React concepts and frontend features learned while building the FlowCRM Frontend.
 
+## 0. High-Level Concept
+**"React basically decomposes the pieces of a webpage into Components. And those components are code, with state tracking, that will return HTML code to populate a piece of the webpage."**
+
+React components are essentially just **JavaScript functions**. 
+- You feed them data (**Props**)
+- You give them internal memory (**State**)
+- In return, they spit out **JSX** (JavaScript XML). 
+
+JSX looks identical to HTML but allows you to seamlessly weave your JavaScript variables and logic directly into the markup. When the state changes, React simply re-runs the function and updates only the necessary pieces of the actual webpage.
+
 ## 1. Components & Props
 - Components are the building blocks of any React application. In this project, we separated logic into `ContactsPage`, `ContactsList`, and `ContactForm`.
 - **Props (Properties)** are inputs passed down from parent components to child components to configure them. For example, `ContactsPage` passes an array of contacts down to `ContactsList` to render.
