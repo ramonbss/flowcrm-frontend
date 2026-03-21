@@ -2,60 +2,64 @@ import React from 'react';
 
 const OrdersList = ({ orders }) => {
     if (orders.length === 0) {
-        return <p>No orders found. (Creation is typically done via another process or the backend for now!)</p>;
+        return (
+            <div className="empty-state">
+                <div className="empty-state-icon">📋</div>
+                <p>No orders found in the database.</p>
+            </div>
+        );
     }
 
     return (
-        <ul style={{ listStyleType: 'none', padding: 0 }}>
+        <ul className="orders-list">
             {/* 
-        This is an example of nested list rendering in React. 
-        First, we map over the orders array.
-      */}
+              Outer .map() over all orders.
+              Each order needs a unique `key`. 
+            */}
             {orders.map((order) => (
-                <li
-                    key={order.public_id}
-                    style={{ padding: '15px', border: '1px solid #ddd', marginBottom: '15px', borderRadius: '4px', backgroundColor: '#fdfdfd' }}
-                >
-                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px' }}>
-                        <strong style={{ fontSize: '1.2rem' }}>Order #{order.public_id.split('-')[0]}...</strong>
-                        <span style={{
-                            padding: '4px 8px',
-                            borderRadius: '12px',
-                            fontSize: '0.8rem',
-                            fontWeight: 'bold',
-                            backgroundColor: order.status === 'PAID' ? '#d4edda' : order.status === 'CANCELLED' ? '#f8d7da' : '#fff3cd',
-                            color: order.status === 'PAID' ? '#155724' : order.status === 'CANCELLED' ? '#721c24' : '#856404'
-                        }}>
+                <li key={order.public_id} className="order-card">
+                    <div className="order-header">
+                        <span className="order-id">
+                            Order #{order.public_id.split('-')[0].toUpperCase()}
+                        </span>
+                        {/* Dynamic class + value driven by the status string from Django */}
+                        <span className={`status-badge status-${order.status}`}>
                             {order.status}
                         </span>
                     </div>
 
-                    <p style={{ margin: '0 0 10px 0', fontSize: '0.9rem', color: '#555' }}>
-                        Contact ID: {order.contact} | Total: ${order.total_amount}
-                    </p>
+                    <div className="order-meta">
+                        <span>Contact ID: {order.contact}</span>
+                        <span>Total: <strong>${order.total_amount}</strong></span>
+                    </div>
 
                     {order.notes && (
-                        <p style={{ fontStyle: 'italic', fontSize: '0.85rem', color: '#777', backgroundColor: '#f1f1f1', padding: '6px', borderRadius: '4px' }}>
-                            Notes: {order.notes}
-                        </p>
+                        <div className="order-notes">"{order.notes}"</div>
                     )}
 
-                    <div style={{ marginTop: '10px', padding: '10px', backgroundColor: '#f9f9f9', borderRadius: '4px', border: '1px dashed #ccc' }}>
-                        <h4 style={{ margin: '0 0 8px 0', fontSize: '0.9rem' }}>Line Items:</h4>
+                    <div className="line-items-section">
+                        <p className="line-items-title">Line Items</p>
                         {order.items && order.items.length > 0 ? (
-                            <ul style={{ paddingLeft: '20px', margin: 0, fontSize: '0.85rem', color: '#444' }}>
+                            <ul className="line-items-list">
                                 {/* 
-                                   Here we map over the nested array of items inside EACH order.
-                                   Notice we need a unique key here too! 
+                                  Inner .map() over each order's items array.
+                                  Again, every item needs a unique `key`. 
                                 */}
                                 {order.items.map(item => (
-                                    <li key={item.public_id}>
-                                        {item.quantity}x {item.description} - ${(parseFloat(item.unit_price) * item.quantity).toFixed(2)}
+                                    <li key={item.public_id} className="line-item">
+                                        <span>
+                                            <strong>{item.quantity}×</strong> {item.description}
+                                        </span>
+                                        <span className="line-item-price">
+                                            ${(parseFloat(item.unit_price) * item.quantity).toFixed(2)}
+                                        </span>
                                     </li>
                                 ))}
                             </ul>
                         ) : (
-                            <span style={{ fontSize: '0.85rem', color: '#888' }}>No items in this order.</span>
+                            <p style={{ color: 'var(--text-muted)', fontSize: '0.82rem' }}>
+                                No items in this order.
+                            </p>
                         )}
                     </div>
                 </li>

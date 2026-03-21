@@ -4,24 +4,17 @@ import ContactsList from '../components/ContactsList';
 import ContactForm from '../components/ContactForm';
 
 const ContactsPage = () => {
-    // --- useState Explanation ---
-    // useState creates a "variable" that React watches. When it changes, React automatically redraws the screen!
-    // 'contacts' is the data, 'setContacts' is the function we use to update it.
+    // useState creates a "variable" that React watches. When it changes, React redraws the screen.
     const [contacts, setContacts] = useState([]);
-
-    // 'loading' tracks if we are waiting for the Django API
     const [loading, setLoading] = useState(true);
 
-    // --- useEffect Explanation ---
-    // useEffect tells React: "Run this piece of code at a specific time."
-    // By passing an empty array [] at the end, it tells React: "Run this ONLY ONCE when the component first appears."
+    // useEffect with [] runs only ONCE when the component first appears on screen.
     useEffect(() => {
         fetchContacts();
     }, []);
 
     const fetchContacts = async () => {
         try {
-            // Calling our Django API via Axios
             const response = await api.get('contacts/');
             setContacts(response.data);
         } catch (error) {
@@ -32,30 +25,30 @@ const ContactsPage = () => {
     };
 
     const handleContactCreated = (newContact) => {
-        // When a new contact is created by the form, we add it to our existing list without refreshing the page!
-        // Takes the old array (prev), drops the new contact precisely at the top, and redraws the screen instantly.
+        // Prepend the new contact to the list without a page refresh
         setContacts(prev => [newContact, ...prev]);
     };
 
-    if (loading) return <p>Loading contacts from backend...</p>;
+    if (loading) return <p style={{ color: 'var(--text-muted)', padding: '2rem' }}>Loading contacts...</p>;
 
     return (
-        // --- Fragments Explanation ---
-        // <></> is a React Fragment. It groups elements together without adding an extra unnecessary <div> wrapper to the HTML DOM.
+        // <> is a React Fragment - groups elements without adding an extra <div> to the DOM.
         <>
-            <div style={{ display: 'flex', gap: '4rem', marginTop: '2rem' }}>
+            <div className="page-header">
+                <h2>Contacts</h2>
+                <p>Manage your customer and lead contacts.</p>
+            </div>
 
-                {/* Left Side: Create Form */}
-                <div style={{ flex: 1, backgroundColor: '#f0f4f8', padding: '1.5rem', borderRadius: '8px' }}>
-                    <h3 style={{ marginTop: 0, color: '#333' }}>Add New Contact</h3>
-                    {/* Passing the handleContactCreated function as a "Prop" to the child component */}
+            <div className="contacts-layout">
+                {/* Left: Form */}
+                <div className="card">
+                    <p className="card-title">Add New Contact</p>
+                    {/* Passing handleContactCreated as a prop (callback) to the child */}
                     <ContactForm onContactCreated={handleContactCreated} />
                 </div>
 
-                {/* Right Side: Contact List */}
-                <div style={{ flex: 2 }}>
-                    <h3 style={{ marginTop: 0, color: '#333' }}>Your Contacts</h3>
-                    {/* Passing the contacts array state as a "Prop" to the child component */}
+                {/* Right: List */}
+                <div>
                     <ContactsList contacts={contacts} />
                 </div>
             </div>
