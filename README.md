@@ -1,16 +1,32 @@
-# React + Vite
+# FlowCRM - Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+> **Note:** This project is created strictly for **educational purposes**.
 
-Currently, two official plugins are available:
+## Overview
+This is the frontend application for FlowCRM, a Customer Relationship Management system. It provides a modern, responsive user interface to interact with the FlowCRM backend APIs.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Technologies Used
+- **React (v19)**: A JavaScript library for building customizable user interfaces.
+- **Vite**: A lightning-fast modern build tool and development server.
+- **React Router DOM**: Declarative routing for navigating between different views.
+- **Axios**: Promise-based HTTP client for making queries to the backend REST API.
+- **ESLint**: Code linting to maintain consistent code quality.
+- **Docker**: Containerization support for easy deployment.
 
-## React Compiler
+## Getting Started
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### Prerequisites
+Ensure you have Node.js and npm (or yarn) installed.
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+### Installation & Development
+1. Install project dependencies:
+   ```bash
+   npm install
+   ```
+2. Start the local development server:
+   ```bash
+   npm run dev
+   ```
+   
+### Docker Setup
+If you prefer running everything in containers, you can spin up the frontend as part of the full-stack setup using the `docker-compose.full-stack.yml` file located in the root directory of the monorepo.
