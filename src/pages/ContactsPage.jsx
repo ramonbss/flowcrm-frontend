@@ -7,6 +7,7 @@ const ContactsPage = () => {
     // useState creates a "variable" that React watches. When it changes, React redraws the screen.
     const [contacts, setContacts] = useState([]);
     const [loading, setLoading] = useState(true);
+    const [searchTerm, setSearchTerm] = useState('');
 
     // useEffect with [] runs only ONCE when the component first appears on screen.
     useEffect(() => {
@@ -29,6 +30,15 @@ const ContactsPage = () => {
         setContacts(prev => [newContact, ...prev]);
     };
 
+    const handleContactDeleted = (deletedId) => {
+        setContacts(prev => prev.filter(c => c.public_id !== deletedId));
+    };
+
+    const filteredContacts = contacts.filter(c => {
+        const searchStr = `${c.first_name} ${c.last_name} ${c.email}`.toLowerCase();
+        return searchStr.includes(searchTerm.toLowerCase());
+    });
+
     if (loading) return <p style={{ color: 'var(--text-muted)', padding: '2rem' }}>Loading contacts...</p>;
 
     return (
@@ -49,7 +59,19 @@ const ContactsPage = () => {
 
                 {/* Right: List */}
                 <div>
-                    <ContactsList contacts={contacts} />
+                    <div className="search-bar-container" style={{ marginBottom: '1rem' }}>
+                        <input 
+                            type="text" 
+                            className="form-input search-input" 
+                            placeholder="Search contacts by name or email..." 
+                            value={searchTerm}
+                            onChange={(e) => setSearchTerm(e.target.value)}
+                        />
+                    </div>
+                    <ContactsList 
+                        contacts={filteredContacts} 
+                        onContactDeleted={handleContactDeleted} 
+                    />
                 </div>
             </div>
         </>

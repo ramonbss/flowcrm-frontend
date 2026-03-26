@@ -1,6 +1,8 @@
 import React from 'react';
 
-const OrdersList = ({ orders }) => {
+import api from '../api';
+
+const OrdersList = ({ orders, onOrderDeleted }) => {
     if (orders.length === 0) {
         return (
             <div className="empty-state">
@@ -9,6 +11,21 @@ const OrdersList = ({ orders }) => {
             </div>
         );
     }
+
+    const handleDelete = async (order) => {
+        if (!window.confirm(`Are you sure you want to delete Order #${order.public_id.split('-')[0].toUpperCase()}? This will dealocate all line items.`)) {
+            return;
+        }
+        try {
+            await api.delete(`orders/${order.public_id}/`);
+            if (onOrderDeleted) {
+                onOrderDeleted(order.public_id);
+            }
+        } catch (error) {
+            console.error("Failed to delete order:", error);
+            alert("Could not delete order. Check console for details.");
+        }
+    };
 
     return (
         <ul className="orders-list">
@@ -23,9 +40,17 @@ const OrdersList = ({ orders }) => {
                             Order #{order.public_id.split('-')[0].toUpperCase()}
                         </span>
                         {/* Dynamic class + value driven by the status string from Django */}
-                        <span className={`status-badge status-${order.status}`}>
+                        <span className={`status-badge status-${order.status.toLowerCase()}`}>
                             {order.status}
                         </span>
+                        <button 
+                            className="btn-delete" 
+                            style={{ marginLeft: 'auto' }} 
+                            onClick={() => handleDelete(order)}
+                            title="Delete Order"
+                        >
+                            🗑️
+                        </button>
                     </div>
 
                     <div className="order-meta">
